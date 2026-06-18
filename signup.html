@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sign Up</title>
+
+    <style>
+        body{
+            background:#0a0a0a;
+            color:white;
+            font-family:Arial;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+            margin:0;
+        }
+
+        .box{
+            background:#1a1a1a;
+            padding:30px;
+            border-radius:10px;
+            width:320px;
+            text-align:center;
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+            margin:10px 0;
+            border:none;
+            border-radius:6px;
+        }
+
+        button{
+            width:100%;
+            padding:10px;
+            border:none;
+            border-radius:6px;
+            background:#d4a373;
+            cursor:pointer;
+            font-weight:bold;
+        }
+
+        #msg{
+            margin-top:10px;
+        }
+
+        a{
+            color:#d4a373;
+            display:block;
+            margin-top:10px;
+            text-decoration:none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>Sign Up</h2>
+
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <input type="password" id="repassword" placeholder="Re-enter Password">
+
+    <button onclick="signup()">Create Account</button>
+
+    <p id="msg"></p>
+
+    <a href="login.html">Back to Login</a>
+</div>
+
+<script>
+
+function signup(){
+
+    let username = document.getElementById("username").value.trim();
+    let password = document.getElementById("password").value.trim();
+    let repassword = document.getElementById("repassword").value.trim();
+    let msg = document.getElementById("msg");
+
+    // ❌ empty check
+    if(username === "" || password === "" || repassword === ""){
+        msg.style.color = "orange";
+        msg.innerText = "Please fill all fields";
+        return;
+    }
+
+    // ❌ password match check
+    if(password !== repassword){
+        msg.style.color = "red";
+        msg.innerText = "Passwords do not match";
+        return;
+    }
+
+    // get existing users
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    // check duplicate username
+    let exists = users.find(u => u.username === username);
+
+    if(exists){
+        msg.style.color = "red";
+        msg.innerText = "Username already exists";
+        return;
+    }
+
+    // save new user
+    users.push({
+        username: username,
+        password: password
+    });
+
+    localStorage.setItem("users", JSON.stringify(users));
+
+    msg.style.color = "lightgreen";
+    msg.innerText = "Account created successfully! Redirecting...";
+
+    setTimeout(() => {
+        window.location.href = "login.html";
+    }, 1000);
+}
+
+</script>
+
+</body>
+</html>

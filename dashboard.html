@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+<script>
+window.onload = function () {
+    if (localStorage.getItem("loggedIn") !== "true") {
+        window.location.href = "index.html";
+    }
+};
+</script>
+
+<header>
+    <div class="logo">🎬 Cinephile</div>
+
+    <input type="text" id="search" placeholder="Search movies...">
+
+    <div class="nav-buttons">
+        <button onclick="window.location.href='favorites.html'">❤️ Favorites</button>
+        <button onclick="window.location.href='wishlist.html'">📝 Wishlist</button>
+        <button>👤</button>
+    </div>
+</header>
+
+<h2 style="margin-left:40px;">🎯 Recommended Movies</h2>
+<div class="movie-container" id="recommendedContainer"></div>
+
+<h2 style="margin-left:40px;">🔥 Latest Movies</h2>
+<div class="movie-container" id="latestContainer"></div>
+
+<script src="dashboard.js"></script>
+
+</body>
+</html>

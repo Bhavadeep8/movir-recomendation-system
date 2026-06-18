@@ -1,0 +1,50 @@
+[
+    {
+    "title": "Leo",
+    "year": "2023",
+    "genre": "Action",
+    "rating": "8.2",
+    "language": "Tamil",
+    "poster": "https://via.placeholder.com/150"
+    },
+    {
+    "title": "RRR",
+    "year": "2022",
+    "genre": "Action",
+    "rating": "8.5",
+    "language": "Telugu",
+    "poster": "https://via.placeholder.com/150"
+    },
+    {
+    "title": "Kantara",
+    "year": "2022",
+    "genre": "Drama",
+    "rating": "8.3",
+    "language": "Kannada",
+    "poster": "https://via.placeholder.com/150"
+    },
+    {
+    "title": "Drishyam",
+    "year": "2015",
+    "genre": "Thriller",
+    "rating": "8.2",
+    "language": "Malayalam",
+    "poster": "https://via.placeholder.com/150"
+    },
+    {
+    "title": "3 Idiots",
+    "year": "2009",
+    "genre": "Comedy",
+    "rating": "8.4",
+    "language": "Hindi",
+    "poster": "https://via.placeholder.com/150"
+    },
+    {
+    "title": "Inception",
+    "year": "2010",
+    "genre": "Sci-Fi",
+    "rating": "8.8",
+    "language": "English",
+    "poster": "https://via.placeholder.com/150"
+    }
+    ]

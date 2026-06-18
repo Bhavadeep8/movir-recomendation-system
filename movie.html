@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Movie Player</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#0a0a0a;
+    color:white;
+    padding:20px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+/* TITLE */
+h1{
+    margin-bottom:10px;
+}
+
+/* POSTER */
+.poster{
+    width:220px;
+    border-radius:10px;
+}
+
+/* VIDEO PLAYER BOX */
+.video-box{
+    width:100%;
+    height:420px;
+    background:black;
+    margin-top:15px;
+    border-radius:12px;
+    overflow:hidden;
+    border:1px solid #333;
+}
+
+iframe{
+    width:100%;
+    height:100%;
+    border:none;
+}
+
+/* BUTTON SECTION UNDER PLAYER */
+.action-buttons{
+    margin-top:15px;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+button{
+    padding:10px 12px;
+    border:none;
+    border-radius:6px;
+    background:#d4a373;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* DETAILS */
+.details{
+    margin-top:15px;
+    line-height:1.6;
+}
+
+/* RATING SECTION */
+.rating-box{
+    margin-top:25px;
+    padding:15px;
+    background:#1a1a1a;
+    border-radius:10px;
+}
+
+.rating-box input{
+    padding:8px;
+    width:60px;
+    border-radius:5px;
+    border:none;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container" id="movieContainer"></div>
+
+<script>
+
+let movie = JSON.parse(localStorage.getItem("selectedMovie"));
+
+if(!movie){
+    document.body.innerHTML = "<h2>No movie selected</h2>";
+}
+
+document.getElementById("movieContainer").innerHTML = `
+
+    <h1>${movie.title}</h1>
+
+    <img class="poster" src="${movie.image}">
+
+    <div class="details">
+        <p><b>Genre:</b> ${movie.genre}</p>
+        <p><b>Language:</b> ${movie.language}</p>
+        <p><b>Rating:</b> ⭐ ${movie.rating}</p>
+    </div>
+
+    <!-- 🎥 VIDEO PLAYER -->
+    <div class="video-box" id="videoBox">
+        <p style="text-align:center;padding-top:180px;">Play trailer or movie</p>
+    </div>
+
+    <!-- ❤️ ACTION BUTTONS (UNDER PLAYER) -->
+    <div class="action-buttons">
+        <button onclick="playTrailer()">▶ Trailer</button>
+        <button onclick="playMovie()">🎬 Movie</button>
+        <button onclick="addFav()">❤️ Favorite</button>
+        <button onclick="addWish()">📝 Wishlist</button>
+    </div>
+
+    <!-- ⭐ RATING SECTION -->
+    <div class="rating-box">
+        <h3>Rate this movie</h3>
+        <input type="number" id="rateInput" min="1" max="5" placeholder="1-5">
+        <button onclick="rateMovie()">Submit Rating</button>
+    </div>
+`;
+
+
+// ================= VIDEO =================
+function playTrailer(){
+    document.getElementById("videoBox").innerHTML =
+    `<iframe src="https://www.youtube.com/embed?search=${movie.title}+trailer"></iframe>`;
+}
+
+function playMovie(){
+    document.getElementById("videoBox").innerHTML =
+    `<iframe src="https://www.youtube.com/embed?search=${movie.title}"></iframe>`;
+}
+
+
+// ================= FAVORITES =================
+function addFav(){
+    let fav = JSON.parse(localStorage.getItem("favorites")) || [];
+    if(!fav.some(m => m.title === movie.title)){
+        fav.push(movie);
+        localStorage.setItem("favorites", JSON.stringify(fav));
+        alert("Added to Favorites");
+    }
+}
+
+
+// ================= WISHLIST =================
+function addWish(){
+    let wish = JSON.parse(localStorage.getItem("wishlist")) || [];
+    if(!wish.some(m => m.title === movie.title)){
+        wish.push(movie);
+        localStorage.setItem("wishlist", JSON.stringify(wish));
+        alert("Added to Wishlist");
+    }
+}
+
+
+// ================= RATING =================
+function rateMovie(){
+    let val = document.getElementById("rateInput").value;
+
+    if(val < 1 || val > 5 || val === ""){
+        alert("Rate between 1 to 5");
+        return;
+    }
+
+    let ratings = JSON.parse(localStorage.getItem("ratings")) || {};
+    ratings[movie.title] = val;
+
+    localStorage.setItem("ratings", JSON.stringify(ratings));
+
+    alert("Thanks for rating!");
+}
+
+</script>
+
+</body>
+</html>

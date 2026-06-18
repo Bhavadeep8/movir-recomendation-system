@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Select Language</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background: radial-gradient(circle at center,#111 0%, #000 80%);
+color:white;
+text-align:center;
+}
+
+.container{
+margin-top:120px;
+}
+
+h1{
+color:#d4a373;
+font-size:40px;
+}
+
+.options{
+margin-top:40px;
+}
+
+button{
+padding:15px 40px;
+margin:10px;
+font-size:16px;
+border-radius:8px;
+border:none;
+background:#d4a373;
+color:black;
+cursor:pointer;
+}
+
+button:hover{
+opacity:0.85;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Select Your Language</h1>
+
+<div class="options">
+    <button onclick="selectLang('English')">English</button>
+
+    <button onclick="selectLang('Tamil')">தமிழ்</button>
+    
+    <button onclick="selectLang('Hindi')">हिन्दी</button>
+    
+    <button onclick="selectLang('Telugu')">తెలుగు</button>
+    
+    <button onclick="selectLang('Malayalam')">മലയാളം</button>
+    
+    <button onclick="selectLang('Kannada')">ಕನ್ನಡ</button>
+</div>
+
+</div>
+
+<script>
+function selectLang(lang){
+    localStorage.setItem("language", lang);
+    window.location.href = "genres.html";
+}
+</script>
+
+</body>
+</html>
